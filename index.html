@@ -1,0 +1,100 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Web Registration Form</title>
+    <style>
+        body { font-family: Arial; background: #f2f2f2; }
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+        button {
+            background: green;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Company Registration Form</h2>
+
+    <form id="myForm">
+
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="number" id="mobile" placeholder="Mobile Number" required>
+        <input type="text" id="Adress" placeholder="full Adress" required>
+
+        <input type="text" id="gst" placeholder="GST Number">
+        <input type="text" id="aadhaar" placeholder="Aadhaar Number" required>
+        <input type="text" id="license" placeholder="License Number">
+
+        <label>DOB:</label>
+        <input type="date" id="dob">
+
+        <label>Opening Date:</label>
+        <input type="date" id="opening" required>
+
+        <label>Upload Document:</label>
+        <input type="file">
+
+        <label>Upload Shop Photo:</label>
+        <input type="file">
+
+        <button type="submit">Submit</button>
+
+    </form>
+</div>
+
+<script>
+document.getElementById("myForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    { alert("Thanku your data has be send ");
+    this.reset();//
+    }
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let mobile = document.getElementById("mobile").value;
+    let gst = document.getElementById("gst").value;
+    let aadhaar = document.getElementById("aadhaar").value;
+    let license = document.getElementById("license").value;
+    let dob = document.getElementById("dob").value;
+    let opening = document.getElementById("opening").value;
+
+    let message = `New Registration:%0A
+Name: ${name}%0A
+Email: ${email}%0A
+Mobile: ${mobile}%0A
+GST: ${gst}%0A
+Aadhaar: ${aadhaar}%0A
+License: ${license}%0A
+DOB: ${dob}%0A
+Opening Date: ${opening}`;
+
+    // WhatsApp Number
+    let phone = "918840860998";
+
+    // Open WhatsApp
+    window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
+
+    // Email Send (mail open hoga)
+    window.location.href = `mailto:gsingh14759@gmail.com?subject=New Registration&body=${message}`;
+});
+</script>
+
+</body>
+</html>
